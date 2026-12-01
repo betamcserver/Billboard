@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Random;
+import java.util.UUID;
 import java.util.logging.Logger;
 
 public class AdManager {
@@ -144,6 +145,47 @@ public class AdManager {
         plugin.getEconomyBridge().deposit(request.getPlayerId(), refund);
         pendingAds.remove(request);
         saveData();
+    }
+
+    /**
+     * Updates the player name of all ads of the given player without saving.
+     * Pending ads are matched by UUID, active ads (which have no UUID) by the
+     * old name, ignoring case.
+     *
+     * @return the number of ads that were changed
+     */
+    public int renamePlayer(UUID playerId, String oldName, String newName) {
+        int changed = 0;
+        for (AdRequest request : pendingAds) {
+            if (request.getPlayerId().equals(playerId) && !newName.equals(request.getPlayerName())) {
+                request.setPlayerName(newName);
+                changed++;
+            }
+        }
+        for (ActiveAd ad : activeAds) {
+            if (ad.getPlayerName() != null && ad.getPlayerName().equalsIgnoreCase(oldName)
+                    && !newName.equals(ad.getPlayerName())) {
+                ad.setPlayerName(newName);
+                changed++;
+            }
+        }
+        return changed;
+    }
+
+    /**
+     * Replaces {@code oldId} with {@code newId} in all pending ads without saving.
+     *
+     * @return the number of ads that were changed
+     */
+    public int rekeyPlayer(UUID oldId, UUID newId) {
+        int changed = 0;
+        for (AdRequest request : pendingAds) {
+            if (request.getPlayerId().equals(oldId)) {
+                request.setPlayerId(newId);
+                changed++;
+            }
+        }
+        return changed;
     }
 
     public void broadcastRandomAd(Server server, ConfigManager config) {

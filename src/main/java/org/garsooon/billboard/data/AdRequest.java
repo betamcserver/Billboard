@@ -44,6 +44,14 @@ public class AdRequest {
         return playerName;
     }
 
+    public void setPlayerId(UUID playerId) {
+        this.playerId = playerId;
+    }
+
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
+    }
+
     public String getMessage() {
         return message;
     }

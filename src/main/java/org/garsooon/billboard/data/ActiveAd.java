@@ -34,6 +34,10 @@ public class ActiveAd {
         return playerName;
     }
 
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
+    }
+
     public String getMessage() {
         return message;
     }

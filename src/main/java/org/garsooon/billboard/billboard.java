@@ -8,6 +8,7 @@ import org.garsooon.billboard.data.AutoBroadcaster;
 import org.garsooon.billboard.data.ConfigManager;
 import org.garsooon.billboard.economy.RetroBridgeAccess;
 import org.garsooon.billboard.listeners.PlayerJoinListener;
+import org.garsooon.billboard.listeners.ProfileMigrationListener;
 import org.retromc.retrobridge.bridge.economy.EconomyBridge;
 
 public class billboard extends JavaPlugin {
@@ -49,6 +50,7 @@ public class billboard extends JavaPlugin {
         getCommand("listads").setExecutor(adCommands);
 
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(this), this);
+        getServer().getPluginManager().registerEvents(new ProfileMigrationListener(this), this);
 
         // Start broadcast task for ads
         long interval = configManager.getBroadcastInterval() * 20L;
